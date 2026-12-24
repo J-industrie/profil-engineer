@@ -15,6 +15,6 @@ Settings > Pages > Deploy from a branch > `main` / `(root)`.
 - **Konsep:** satu tangki dengan empat alat ukur yang saling terkait. Tekanan dasar mengikuti p = ρgh, flow keluar mengikuti akar level. Tombol gangguan menunjukkan cara melacak pembacaan yang salah.
 - **Warna:** cyan `#009FE3` untuk cairan dan identitas, magenta `#A8005C` hanya untuk aksi dan sinyal, sisanya netral kebiruan.
 - **Huruf:** Aleo untuk judul, Fira Sans untuk isi.
-- Semua ilustrasi digambar sendiri dalam SVG. Tidak memakai logo, font, atau foto Endress+Hauser.
+- Semua ilustrasi digambar sendiri dalam SVG. Tidak memakai logo, font, atau foto produk Endress+Hauser. Logo hanya terlihat sebagai latar di foto pribadi (`foto.jpg`).
 
 Profil pribadi, bukan situs resmi Endress+Hauser.

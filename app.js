@@ -14,6 +14,17 @@ document.querySelectorAll("[data-isi]").forEach((el) => {
   el.textContent = PROFIL[el.dataset.isi];
 });
 
+if (PROFIL.foto) {
+  const foto = buat("img");
+  foto.src = PROFIL.foto;
+  foto.alt = PROFIL.fotoKet;
+  const ket = buat("figcaption");
+  ket.append(buat("b", PROFIL.nama), buat("span", PROFIL.peran));
+  const bingkai = buat("figure");
+  bingkai.append(foto, ket);
+  $("#jejak").before(bingkai);
+}
+
 PROFIL.riwayat.forEach((r) => {
   const li = buat("li");
   li.append(buat("h3", r.judul), buat("p", r.tempat), buat("p", r.ket, "tempat"));

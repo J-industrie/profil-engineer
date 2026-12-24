@@ -4,6 +4,11 @@ const PROFIL = {
   peran: "Field Service Instrument Engineer, Endress+Hauser",
   ringkas: "Saya menangani alat ukur level, flow, tekanan, dan suhu, dari pemasangan di lapangan sampai nilainya terbaca benar oleh operator.",
 
+  // Taruh berkas foto di folder ini, lalu tulis namanya, misalnya "foto.jpg".
+  // Kalau kosong, halaman tampil tanpa foto.
+  foto: "foto.jpg",
+  fotoKet: "Jacky Gunawan Manurung berjas biru di depan dinding Endress+Hauser, dengan deretan alat ukur dan peta Indonesia",
+
   riwayat: [
     { judul: "Field Service Instrument Engineer", tempat: "Endress+Hauser", ket: "Wilayah Sumatera Utara" },
     { judul: "Asisten Laboratorium Elektronika", tempat: "Praktikum D3 Metrologi dan Instrumentasi", ket: "2018" },
