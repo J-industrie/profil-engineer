@@ -9,6 +9,13 @@ const PROFIL = {
   foto: "foto.jpg",
   fotoKet: "Jacky Gunawan Manurung berjas biru di depan dinding Endress+Hauser, dengan deretan alat ukur dan peta Indonesia",
 
+  bidang: [
+    { label: "Industri", isi: ["Pembangkit listrik", "Pengolahan air dan air limbah"] },
+    { label: "Keahlian khusus", isi: ["Kalibrasi", "Area Ex: gas dan debu"] },
+    { label: "Kemampuan", isi: ["Manajemen proyek", "Kepemimpinan"] },
+    { label: "Dasar ilmu", isi: ["Fisika", "Kimia"] }
+  ],
+
   riwayat: [
     { judul: "Field Service Instrument Engineer", tempat: "Endress+Hauser", ket: "Wilayah Sumatera Utara" },
     { judul: "Asisten Laboratorium Elektronika", tempat: "Praktikum D3 Metrologi dan Instrumentasi", ket: "2018" },
@@ -33,7 +40,7 @@ const PROFIL = {
   // Kontak yang tautannya kosong tidak ditampilkan.
   // Email: "mailto:nama@contoh.com", WhatsApp: "https://wa.me/62..."
   kontak: [
-    { jenis: "Email", teks: "", tautan: "" },
+    { jenis: "Email", teks: "jackygunawan112@gmail.com", tautan: "mailto:jackygunawan112@gmail.com" },
     { jenis: "WhatsApp", teks: "", tautan: "" },
     { jenis: "LinkedIn", teks: "", tautan: "" },
     { jenis: "GitHub", teks: "J-industrie", tautan: "https://github.com/J-industrie" }

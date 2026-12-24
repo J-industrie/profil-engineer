@@ -14,6 +14,12 @@ document.querySelectorAll("[data-isi]").forEach((el) => {
   el.textContent = PROFIL[el.dataset.isi];
 });
 
+PROFIL.bidang.forEach((b) => {
+  const baris = buat("div");
+  baris.append(buat("dt", b.label), ...b.isi.map((x) => buat("dd", x)));
+  $("#daftar-bidang").append(baris);
+});
+
 if (PROFIL.foto) {
   const foto = buat("img");
   foto.src = PROFIL.foto;
