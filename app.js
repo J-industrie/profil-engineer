@@ -1,6 +1,10 @@
 const $ = (s) => document.querySelector(s);
+let bahasa = "id";
+/* Teks Indonesia adalah kuncinya; {n} diganti nilai dari isi */
+const t = (teks, isi = {}) =>
+  ((bahasa === "en" && EN[teks]) || teks).replace(/\{(\w+)\}/g, (_, k) => isi[k]);
 const angka = (n, min = 0, max = 3) =>
-  n.toLocaleString("id-ID", { minimumFractionDigits: min, maximumFractionDigits: max });
+  n.toLocaleString(bahasa === "en" ? "en-GB" : "id-ID", { minimumFractionDigits: min, maximumFractionDigits: max });
 
 function buat(tag, teks, kelas) {
   const el = document.createElement(tag);
@@ -114,8 +118,8 @@ function tulis() {
   $("#nilai-p").textContent = `${angka(mbar, 0, 0)} mbar`;
   $("#nilai-f").textContent = `${angka(flow, 1, 1)} m³/h`;
   $("#ma").textContent = `${angka(4 + 0.16 * terbaca, 2, 2)} mA`;
-  $("#setara").textContent = `setara level ${Math.round(nilai)}%`;
-  slide.setAttribute("aria-valuetext", `Level ${Math.round(nilai)} persen`);
+  $("#setara").textContent = t("setara level {n}%", { n: Math.round(nilai) });
+  slide.setAttribute("aria-valuetext", t("Level {n} persen", { n: Math.round(nilai) }));
 }
 
 let berjalan = false;
@@ -146,17 +150,23 @@ slide.addEventListener("input", () => {
   if (gangguan) jelaskan();
 });
 
+let pernahGangguan = false;
+
 function jelaskan() {
-  $("#pesan").textContent = `LT-101 membaca ${GEMA_PALSU}%, padahal tekanan dasar setara ${slide.value}% dan flow tidak ikut naik. Dua alat sepakat, satu tidak. Kemungkinan ada penumpukan di antena radar yang memantulkan gema palsu.`;
+  $("#pesan").textContent = gangguan
+    ? t("LT-101 membaca {g}%, padahal tekanan dasar setara {n}% dan flow tidak ikut naik. Dua alat sepakat, satu tidak. Kemungkinan ada penumpukan di antena radar yang memantulkan gema palsu.", { g: GEMA_PALSU, n: slide.value })
+    : t(pernahGangguan
+      ? "Antena bersih. Level dari radar dan tekanan dasar kembali cocok."
+      : "Geser permukaan cairan, atau buat gangguan dan lihat cara melacaknya.");
+  $("#gangguan").textContent = t(gangguan ? "Bersihkan antena" : "Buat gangguan");
 }
 
 $("#gangguan").addEventListener("click", () => {
   gangguan = !gangguan;
+  pernahGangguan = true;
   $("#kerak").setAttribute("opacity", gangguan ? 1 : 0);
   $("#baca-l").classList.toggle("salah", gangguan);
-  $("#gangguan").textContent = gangguan ? "Bersihkan antena" : "Buat gangguan";
-  if (gangguan) jelaskan();
-  else $("#pesan").textContent = "Antena bersih. Level dari radar dan tekanan dasar kembali cocok.";
+  jelaskan();
   gambar();
   tulis();
 });
@@ -183,3 +193,37 @@ function hitung() {
 $("#cek").addEventListener("input", hitung);
 $("#cek").addEventListener("submit", (e) => e.preventDefault());
 hitung();
+
+/* ---------- Ganti bahasa ----------
+   Semua teks tetap dicatat sekali, lalu ditukar lewat daftar EN. */
+const teksTetap = [];
+const jalan = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (jalan.nextNode()) {
+  const n = jalan.currentNode;
+  const asli = n.data.trim();
+  if (asli && !n.parentElement.closest("script, #pesan, #gangguan, #setara, #titik, #lcd-l, #lcd-p, #lcd-f, #nilai-l, #nilai-p, #nilai-f, #ma")) {
+    teksTetap.push((x) => { n.data = x(asli); });
+  }
+}
+document.querySelectorAll("[aria-label], [alt], meta[name=description]").forEach((el) => {
+  const nama = ["aria-label", "alt", "content"].find((a) => el.hasAttribute(a));
+  const asli = el.getAttribute(nama);
+  teksTetap.push((x) => el.setAttribute(nama, x(asli)));
+});
+
+function pakaiBahasa(b) {
+  bahasa = b;
+  document.documentElement.lang = b;
+  teksTetap.forEach((ganti) => ganti(t));
+  document.querySelectorAll("[data-bahasa]").forEach((el) => el.setAttribute("aria-pressed", el.dataset.bahasa === b));
+  jelaskan();
+  tulis();
+  hitung();
+}
+document.querySelectorAll("[data-bahasa]").forEach((el) => el.addEventListener("click", () => {
+  pakaiBahasa(el.dataset.bahasa);
+  try { localStorage.setItem("bahasa", bahasa); } catch {}
+}));
+let tersimpan;
+try { tersimpan = localStorage.getItem("bahasa"); } catch {}
+if (tersimpan === "en") pakaiBahasa("en");

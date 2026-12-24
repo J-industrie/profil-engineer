@@ -6,6 +6,10 @@ Web profil satu halaman untuk engineer instrumentasi dan elektrikal. HTML, CSS, 
 
 Buka `profil.js`, lalu ubah atau tambah isinya. Kontak tanpa tautan tidak ditampilkan. Kalau `proyek` dikosongkan menjadi `[]`, bagian Proyek hilang sendiri.
 
+## Dua bahasa
+
+Tombol ID/EN menukar teks lewat daftar di `bahasa.js`. Setiap mengubah teks Indonesia, ubah juga pasangannya di sana. Teks tanpa pasangan tetap tampil dalam bahasa Indonesia.
+
 ## Menayangkan di GitHub Pages
 
 Settings > Pages > Deploy from a branch > `main` / `(root)`.

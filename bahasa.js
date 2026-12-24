@@ -1,0 +1,116 @@
+// Terjemahan Inggris. Kiri: teks Indonesia persis seperti di index.html, profil.js, atau app.js.
+// Kalau teks Indonesianya diubah, ubah juga di sini. Yang tidak ada di daftar tetap tampil apa adanya.
+const EN = {
+  // Kepala halaman
+  "Profil Jacky Gunawan Manurung, Field Service Instrument Engineer: level, flow, tekanan, dan suhu, dari lapangan sampai ruang kontrol.": "Profile of Jacky Gunawan Manurung, Field Service Instrument Engineer: level, flow, pressure and temperature, from the field to the control room.",
+  "Lewati ke isi": "Skip to content",
+  "Profil pribadi": "Personal profile",
+  "Navigasi utama": "Main navigation",
+  "Pilih bahasa": "Choose language",
+  "Keahlian": "Skills",
+  "Cara kerja": "How I work",
+  "Riwayat": "Background",
+  "Proyek": "Projects",
+  "Kontak": "Contact",
+
+  // Pembuka
+  "Perkenalan": "Introduction",
+  "Angka di ruang kontrol harus sama dengan isi tangkinya.": "The number in the control room must match what is in the tank.",
+  "Saya menangani alat ukur level, flow, tekanan, dan suhu, dari pemasangan di lapangan sampai nilainya terbaca benar oleh operator.": "I work with level, flow, pressure and temperature instruments, from installation in the field until the operator reads the right value.",
+  "Hubungi saya": "Contact me",
+  "Lihat keahlian": "See my skills",
+  "Geser level tangki": "Drag the tank level",
+  "24,6": "24.6",
+
+  // Pembacaan alat
+  "Pembacaan alat ukur": "Instrument readings",
+  "Tekanan dasar": "Bottom pressure",
+  "Flow keluar": "Outlet flow",
+  "ikut akar level": "follows the square root of level",
+  "Suhu": "Temperature",
+  "24,6 °C": "24.6 °C",
+  "stabil": "stable",
+  "setara level {n}%": "equals {n}% level",
+  "Level {n} persen": "Level {n} percent",
+  "Geser permukaan cairan, atau buat gangguan dan lihat cara melacaknya.": "Drag the liquid surface, or trigger a fault and see how it is traced.",
+  "LT-101 membaca {g}%, padahal tekanan dasar setara {n}% dan flow tidak ikut naik. Dua alat sepakat, satu tidak. Kemungkinan ada penumpukan di antena radar yang memantulkan gema palsu.": "LT-101 reads {g}%, yet the bottom pressure equals {n}% and the flow has not risen. Two instruments agree, one does not. Buildup on the radar antenna is probably reflecting a false echo.",
+  "Antena bersih. Level dari radar dan tekanan dasar kembali cocok.": "Antenna clean. The radar level and the bottom pressure match again.",
+  "Buat gangguan": "Trigger a fault",
+  "Bersihkan antena": "Clean the antenna",
+
+  // Empat besaran
+  "Empat besaran yang saya ukur": "Four quantities I measure",
+  "Tiap besaran punya prinsip fisikanya sendiri. Kalau prinsipnya paham, salah baca bisa dilacak, bukan ditebak.": "Each quantity has its own physics. Once you understand the principle, a wrong reading can be traced instead of guessed at.",
+  "Pulsa radar memantul dari permukaan cairan ke sensor": "A radar pulse reflects from the liquid surface back to the sensor",
+  "Radar mengukur waktu tempuh pulsa ke permukaan dan kembali. Busa, pengaduk, dan nosel bisa memantulkan gema palsu, jadi kurva gema wajib dibaca.": "Radar measures the time a pulse takes to reach the surface and return. Foam, agitators and nozzles can reflect false echoes, so the echo curve must always be read.",
+  "Membran melengkung karena tekanan proses": "A diaphragm deflects under process pressure",
+  "Tekanan": "Pressure",
+  "Tekanan melengkungkan membran, dan lengkungan itu dibaca sebagai sinyal. Posisi pasang menggeser titik nol, jadi zero dicek setelah terpasang.": "Pressure deflects a diaphragm, and that deflection is read as a signal. Mounting position shifts the zero point, so zero is checked after installation.",
+  "Cairan mengalir melewati medan magnet di dalam pipa dan menghasilkan tegangan": "Liquid flows through a magnetic field inside the pipe and generates a voltage",
+  "Cairan konduktif yang melewati medan magnet menghasilkan tegangan sebanding kecepatannya. Pipa harus penuh dan pentanahan harus benar.": "A conductive liquid moving through a magnetic field generates a voltage proportional to its velocity. The pipe must be full and the grounding must be right.",
+  "Grafik hambatan Pt100: 100 ohm pada 0 derajat, 138,5 ohm pada 100 derajat Celsius": "Pt100 resistance graph: 100 ohms at 0 degrees, 138.5 ohms at 100 degrees Celsius",
+  "138,5": "138.5",
+  "Pt100: 100 Ω di 0 °C": "Pt100: 100 Ω at 0 °C",
+  "Hambatan platina naik mengikuti suhu. Hambatan kabel ikut terbaca, karena itu sambungan tiga atau empat kawat lebih aman untuk jarak jauh.": "Platinum resistance rises with temperature. Cable resistance is measured too, which is why three-wire or four-wire connections are safer over long distances.",
+
+  // Bidang
+  "Bidang yang saya tangani": "Fields I work in",
+  "Industri": "Industries",
+  "Pembangkit listrik": "Power plants",
+  "Pengolahan air dan air limbah": "Water and wastewater treatment",
+  "Keahlian khusus": "Specialist skills",
+  "Kalibrasi": "Calibration",
+  "Area Ex: gas dan debu": "Ex areas: gas and dust",
+  "Kemampuan": "Strengths",
+  "Manajemen proyek": "Project management",
+  "Kepemimpinan": "Leadership",
+  "Dasar ilmu": "Science base",
+  "Fisika": "Physics",
+  "Kimia": "Chemistry",
+
+  // Cara kerja
+  "Dari gambar sampai serah terima": "From drawings to handover",
+  "Baca dokumen": "Read the documents",
+  "P&ID, datasheet, dan loop diagram dicocokkan sebelum ke lapangan.": "P&ID, datasheet and loop diagram are cross-checked before going to the field.",
+  "Periksa pemasangan": "Inspect the installation",
+  "Posisi, arah aliran, kabel, dan pentanahan.": "Position, flow direction, cabling and grounding.",
+  "Atur parameter": "Set the parameters",
+  "Rentang ukur, satuan, damping, dan arah gagal aman.": "Measuring range, units, damping and fail-safe direction.",
+  "Sinyal diuji di lima titik, dari transmitter sampai layar operator.": "The signal is tested at five points, from the transmitter to the operator screen.",
+  "Serah terima": "Hand over",
+  "Hasil uji dan setelan akhir dicatat supaya bisa ditelusuri.": "Test results and final settings are recorded so they can be traced.",
+  "Hitung titik loop check": "Calculate loop check points",
+  "Isi rentang ukur, nilai yang harus muncul di layar langsung keluar.": "Enter the measuring range to get the values the screen should show.",
+  "Nilai 4 mA": "Value at 4 mA",
+  "Nilai 20 mA": "Value at 20 mA",
+  "Satuan": "Unit",
+  "Rentang": "Range",
+  "Sinyal": "Signal",
+  "Nilai di layar": "Screen value",
+
+  // Riwayat
+  "Pekerjaan, laboratorium, dan pendidikan yang membentuk cara saya bekerja.": "The jobs, lab work and education that shaped the way I work.",
+  "Jacky Gunawan Manurung berjas biru di depan dinding Endress+Hauser, dengan deretan alat ukur dan peta Indonesia": "Jacky Gunawan Manurung in a blue suit in front of an Endress+Hauser wall, with a row of instruments and a map of Indonesia",
+  "Wilayah Sumatera Utara": "North Sumatra region",
+  "Asisten Laboratorium Elektronika": "Electronics Laboratory Assistant",
+  "Praktikum D3 Metrologi dan Instrumentasi": "Practical classes, Metrology and Instrumentation diploma (D3)",
+  "Sarjana Sains (S.Si)": "Bachelor of Science (S.Si)",
+  "Pendidikan": "Education",
+
+  // Proyek
+  "Proyek dan publikasi": "Projects and publications",
+  "Masalahnya apa, saya melakukan apa, dan hasilnya bagaimana.": "What the problem was, what I did, and how it turned out.",
+  "Masalah": "Problem",
+  "Tindakan": "Action",
+  "Hasil": "Result",
+  "Pengendalian hama lalat buah di kebun jeruk": "Fruit fly control in citrus orchards",
+  "Desa Narigunung 1, Kabupaten Karo, 2021": "Narigunung 1 village, Karo Regency, 2021",
+  "Lalat buah menyerang kebun jeruk warga.": "Fruit flies were attacking the villagers' citrus orchards.",
+  "Tim menerapkan gelombang ultrasonik dan perangkap Steiner yang dimodifikasi.": "The team applied ultrasonic waves and modified Steiner traps.",
+  "Terbit sebagai artikel pengabdian masyarakat. Saya salah satu dari delapan penulis.": "Published as a community service article. I am one of eight authors.",
+
+  // Kontak
+  "Ada pembacaan yang tidak masuk akal?": "Got a reading that makes no sense?",
+  "Kirim nomor tag, tipe alat, dan gejalanya. Itu cukup untuk mulai melacak.": "Send the tag number, instrument type and symptoms. That is enough to start tracing.",
+  "Profil pribadi, bukan situs resmi Endress+Hauser. Micropilot, Levelflex, Promag, Promass, Cerabar, Deltabar, iTEMP, dan iTHERM adalah nama produk Endress+Hauser.": "Personal profile, not an official Endress+Hauser website. Micropilot, Levelflex, Promag, Promass, Cerabar, Deltabar, iTEMP and iTHERM are Endress+Hauser product names."
+};
