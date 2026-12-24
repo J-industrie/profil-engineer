@@ -4,7 +4,7 @@ Web profil satu halaman untuk engineer instrumentasi dan elektrikal. HTML, CSS, 
 
 ## Mengisi data
 
-Buka `profil.js`, ganti semua teks dalam `[kurung siku]`. Kalau `proyek` dikosongkan menjadi `[]`, bagian Proyek hilang sendiri.
+Buka `profil.js`, lalu ubah atau tambah isinya. Kontak tanpa tautan tidak ditampilkan. Kalau `proyek` dikosongkan menjadi `[]`, bagian Proyek hilang sendiri.
 
 ## Menayangkan di GitHub Pages
 

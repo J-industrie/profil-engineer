@@ -85,6 +85,11 @@ th:first-child, td:first-child { text-align: left; }
 th { font-weight: 500; font-size: .9375rem; }
 td:last-child { color: var(--tag); font: 700 1.5rem/1.2 var(--judul); overflow-wrap: anywhere; }
 
+.riwayat ul { padding: 0; list-style: none; }
+.riwayat li { display: grid; grid-template-columns: 5fr 5fr 2fr; gap: 6px 48px; align-items: baseline; padding: 24px 0; border-top: 2px solid var(--petrol); }
+.riwayat h3 { font-size: 1.875rem; }
+.riwayat .tempat { color: var(--petrol-muda); font-weight: 500; }
+.proyek { padding-top: 0 !important; }
 .item { display: grid; grid-template-columns: 4fr 8fr; gap: 20px 48px; padding: 32px 0; border-top: 2px solid var(--petrol); }
 .item h3 { font-size: 1.875rem; }
 .item .tempat { margin-top: 8px; color: var(--petrol-muda); font-weight: 500; }
@@ -109,7 +114,7 @@ footer p { max-width: 62em; }
   .loop { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
-  .head, .ukur article, .item, .item dl { grid-template-columns: 1fr; }
+  .head, .ukur article, .riwayat li, .item, .item dl { grid-template-columns: 1fr; }
   .layer { padding-right: calc(var(--skala) + 50px); min-height: 640px; }
   h1 { font-size: clamp(2.25rem, 11vw, 4rem); }
   .hint { display: none; }

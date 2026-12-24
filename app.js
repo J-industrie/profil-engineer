@@ -16,7 +16,11 @@ function buat(tag, teks, kelas) {
 document.querySelectorAll("[data-isi]").forEach((el) => {
   el.textContent = PROFIL[el.dataset.isi];
 });
-if (!PROFIL.nama.startsWith("[")) document.title = `${PROFIL.nama} | ${PROFIL.peran}`;
+PROFIL.riwayat.forEach((r) => {
+  const li = buat("li");
+  li.append(buat("h3", r.judul), buat("p", r.tempat), buat("p", r.ket, "tempat"));
+  $("#jejak").append(li);
+});
 
 if (PROFIL.proyek.length) {
   PROFIL.proyek.forEach((p) => {
@@ -29,6 +33,13 @@ if (PROFIL.proyek.length) {
       d.append(buat("dt", k), buat("dd", v));
       dl.append(d);
     });
+    if (p.tautan) {
+      const a = buat("a", p.sumber);
+      a.href = p.tautan;
+      const dd = buat("dd");
+      dd.append(a);
+      dl.lastElementChild.append(dd);
+    }
     item.append(kiri, dl);
     $("#daftar").append(item);
   });
@@ -36,10 +47,10 @@ if (PROFIL.proyek.length) {
   document.querySelectorAll("#proyek, #nav-proyek, .ke-proyek").forEach((el) => el.remove());
 }
 
-PROFIL.kontak.forEach((k) => {
+PROFIL.kontak.filter((k) => k.tautan).forEach((k) => {
   const li = buat("li");
-  const isi = buat(k.tautan ? "a" : "b", k.teks);
-  if (k.tautan) isi.href = k.tautan;
+  const isi = buat("a", k.teks);
+  isi.href = k.tautan;
   li.append(buat("span", k.jenis), isi);
   $("#saluran").append(li);
 });
