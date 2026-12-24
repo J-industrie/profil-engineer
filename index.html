@@ -5,55 +5,122 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jacky Gunawan Manurung | Field Service Instrument Engineer</title>
 <meta name="description" content="Profil Jacky Gunawan Manurung, Field Service Instrument Engineer: level, flow, tekanan, dan suhu, dari lapangan sampai ruang kontrol.">
-<meta name="theme-color" content="#0F3D45">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E3EAE7'/%3E%3Crect y='13' width='32' height='19' fill='%230F3D45'/%3E%3Crect x='18' y='9' width='14' height='8' fill='%23F5B700'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#009FE3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23273237'/%3E%3Cpath d='M0 17q8-5 16 0t16 0v15H0z' fill='%23009FE3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aleo:wght@300;400&family=Fira+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#ukur">Lewati ke isi</a>
 
 <header class="top">
-  <a class="brand" href="#awal" data-isi="nama">Jacky Gunawan Manurung</a>
+  <a class="brand" href="#awal"><b data-isi="nama">Jacky Gunawan Manurung</b><span>Profil pribadi</span></a>
   <nav aria-label="Navigasi utama">
     <a href="#ukur">Keahlian</a>
     <a href="#loop">Cara kerja</a>
-    <a href="#proyek" id="nav-proyek">Proyek</a>
+    <a href="#riwayat">Riwayat</a>
+    <a href="#proyek" class="ke-proyek">Proyek</a>
     <a href="#kontak">Kontak</a>
   </nav>
 </header>
 
 <main>
   <section class="hero" id="awal" aria-label="Perkenalan">
-    <div class="layer" id="lapis">
-      <div class="intro">
-        <p class="role" data-isi="peran">Field Service Instrument Engineer, Endress+Hauser</p>
-        <h1>Angka di ruang kontrol harus sama dengan isi tangkinya.</h1>
-        <p class="lead" data-isi="ringkas"></p>
-        <p class="cta"><a href="#kontak">Hubungi saya</a><a href="#proyek" class="ke-proyek">Lihat proyek</a></p>
-      </div>
-      <svg class="radar" viewBox="0 0 120 150" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
-        <path d="M8 1.5h104"/>
-        <path d="M34 1.5v10h52v-10M48 11.5v14h24v-14"/>
-        <rect x="26" y="25.5" width="68" height="46" rx="8"/>
-        <rect x="38" y="35" width="44" height="26" rx="2"/>
-        <path d="M94 42h16v12H94"/>
-        <path d="M52 71.5v12h16v-12M52 83.5 38 112h44L68 83.5"/>
-      </svg>
-      <ol class="scale" aria-hidden="true">
-        <li style="--p:100"><b>20</b></li>
-        <li style="--p:75"><b>16</b></li>
-        <li style="--p:50"><b>12</b></li>
-        <li style="--p:25"><b>8</b></li>
-        <li style="--p:0"><b>4</b></li>
-      </ol>
+    <div class="intro">
+      <p class="role" data-isi="peran">Field Service Instrument Engineer, Endress+Hauser</p>
+      <h1>Angka di ruang kontrol harus sama dengan isi tangkinya.</h1>
+      <p class="lead" data-isi="ringkas"></p>
+      <p class="cta"><a class="tombol" href="#kontak">Hubungi saya</a><a class="garis" href="#ukur">Lihat keahlian</a></p>
     </div>
-    <div class="beam" aria-hidden="true"></div>
-    <div class="tag" aria-hidden="true"><b id="ma">13,92 mA</b><span id="persen">Level 62%</span></div>
-    <input class="slide" id="level" type="range" min="0" max="100" value="62" aria-label="Geser level tangki" aria-orientation="vertical">
-    <p class="hint" aria-hidden="true">Geser level</p>
+
+    <div class="panggung" id="panggung">
+      <svg viewBox="20 0 880 720" aria-hidden="true">
+        <defs>
+          <linearGradient id="baja"><stop offset="0" stop-color="#7F929C"/><stop offset=".1" stop-color="#C9D3D9"/><stop offset=".24" stop-color="#FBFCFD"/><stop offset=".46" stop-color="#CBD5DB"/><stop offset=".68" stop-color="#EEF2F5"/><stop offset=".9" stop-color="#9DAEB7"/><stop offset="1" stop-color="#6B7E88"/></linearGradient>
+          <linearGradient id="pipa" x2="0" y2="1"><stop offset="0" stop-color="#8A9CA6"/><stop offset=".25" stop-color="#FBFCFD"/><stop offset=".6" stop-color="#BCC8CF"/><stop offset="1" stop-color="#687B85"/></linearGradient>
+          <linearGradient id="alu" x2="0" y2="1"><stop offset="0" stop-color="#FDFEFE"/><stop offset=".45" stop-color="#DDE5E9"/><stop offset="1" stop-color="#97A8B1"/></linearGradient>
+          <linearGradient id="biru" x2="0" y2="1"><stop offset="0" stop-color="#4CC3F5"/><stop offset=".5" stop-color="#009FE3"/><stop offset="1" stop-color="#0077AD"/></linearGradient>
+          <linearGradient id="air" x2="0" y2="1"><stop offset="0" stop-color="#19AEEC"/><stop offset="1" stop-color="#005F91"/></linearGradient>
+          <linearGradient id="dalam"><stop offset="0" stop-color="#B4C4CD"/><stop offset=".2" stop-color="#E2EAEE"/><stop offset=".6" stop-color="#F4F8FA"/><stop offset="1" stop-color="#A9BAC4"/></linearGradient>
+          <linearGradient id="kaca"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="sinar" x2="0" y2="1"><stop offset="0" stop-color="#A8005C" stop-opacity=".34"/><stop offset="1" stop-color="#A8005C" stop-opacity=".08"/></linearGradient>
+          <radialGradient id="bayang"><stop offset="0" stop-color="#273237" stop-opacity=".38"/><stop offset="1" stop-color="#273237" stop-opacity="0"/></radialGradient>
+          <clipPath id="rongga"><path d="M272 220Q272 168 430 168Q588 168 588 220V500Q588 552 430 552Q272 552 272 500Z"/></clipPath>
+          <g id="rumah">
+            <path d="M-104-9h26v18h-26z" fill="url(#pipa)"/><path d="M-120-4h18v8h-18z" fill="#273237"/>
+            <rect x="-76" y="-33" width="152" height="66" rx="13" fill="url(#alu)"/>
+            <path d="M-54-31v62M54-31v62" stroke="#8FA2AC" stroke-width="1.5"/>
+            <rect x="-86" y="-31" width="17" height="62" rx="5" fill="url(#biru)"/>
+            <rect x="69" y="-31" width="17" height="62" rx="5" fill="url(#alu)" stroke="#97A8B1"/>
+            <rect x="-54" y="-44" width="108" height="88" rx="15" fill="url(#alu)" stroke="#9DAEB7"/>
+            <rect x="-44" y="-34" width="88" height="68" rx="5" fill="#161C1F"/>
+          </g>
+        </defs>
+
+        <ellipse cx="440" cy="692" rx="430" ry="24" fill="url(#bayang)"/>
+
+        <!-- Kaki dan badan tangki -->
+        <path d="M282 520h18v166h-18zM560 520h18v166h-18z" fill="url(#baja)"/>
+        <path d="M272 684h38v8h-38zM550 684h38v8h-38z" fill="#7F929C"/>
+        <path d="M250 215Q250 148 430 148Q610 148 610 215V505Q610 572 430 572Q250 572 250 505Z" fill="url(#baja)"/>
+        <g clip-path="url(#rongga)">
+          <path d="M260 160h340v400H260z" fill="url(#dalam)"/>
+          <path id="sinyal" d="M412 204h36l70 136H342z" fill="url(#sinar)"/>
+          <path id="ombak-belakang" d="M260 334h340v230H260z" fill="#5CC8F4" opacity=".75"/>
+          <path id="ombak" d="M260 340h340v224H260z" fill="url(#air)"/>
+          <path d="M286 160h42v400h-42z" fill="url(#kaca)"/>
+          <g stroke="#273237" stroke-width="2" opacity=".55"><path d="M588 215h-22M588 297.5h-14M588 380h-22M588 462.5h-14M588 545h-22"/></g>
+        </g>
+        <path d="M272 220Q272 168 430 168Q588 168 588 220V500Q588 552 430 552Q272 552 272 500Z" fill="none" stroke="#6B7E88" stroke-width="3"/>
+        <path d="M250 236h22M588 236h22M250 484h22M588 484h22" stroke="#7F929C" stroke-width="2"/>
+
+        <!-- Radar level -->
+        <path d="M404 124h52v28h-52z" fill="url(#baja)"/>
+        <path d="M418 164h24l14 40h-52z" fill="url(#baja)" stroke="#7F929C"/>
+        <g id="kerak" opacity="0"><path d="M402 200q-9 9 1 15q5 11 15 4q8 11 18 2q12 6 17-6q10-6 2-15z" fill="#8A7B66"/></g>
+        <path d="M380 114h100v12H380zM386 128h88v7h-88z" fill="url(#pipa)"/>
+        <path d="M416 98h28v17h-28z" fill="url(#baja)"/>
+        <g transform="translate(430 56) scale(1.12)"><use href="#rumah"/><text class="tg" y="-17">LT-101</text><text class="nl" id="lcd-l" y="9">62,0</text><text class="st" y="26">%</text></g>
+
+        <!-- Tekanan -->
+        <path d="M206 494h50v14h-50z" fill="url(#pipa)"/><path d="M238 480h12v42h-12z" fill="url(#pipa)"/>
+        <g transform="translate(134 501) scale(.94)"><use href="#rumah"/><text class="tg" y="-17">PT-101</text><text class="nl" id="lcd-p" y="9">365</text><text class="st" y="26">mbar</text></g>
+
+        <!-- Suhu -->
+        <path d="M506 377h84v7h-84z" fill="url(#pipa)" stroke="#6B7E88" stroke-width=".7"/>
+        <path d="M604 368h50v25h-50z" fill="url(#pipa)"/><path d="M610 356h11v49h-11z" fill="url(#pipa)"/>
+        <g transform="translate(732 380) scale(.94)"><use href="#rumah" transform="scale(-1 1)"/><text class="tg" y="-17">TT-101</text><text class="nl" y="9">24,6</text><text class="st" y="26">°C</text></g>
+
+        <!-- Pipa keluar dan flow -->
+        <path d="M413 566h34v40q0 0 0 0v33q-34 0-34-34z" fill="url(#baja)"/>
+        <path d="M440 605h460v34H440z" fill="url(#pipa)"/>
+        <path d="M494 609h112v26H494z" fill="url(#air)"/><path id="arus" d="M494 616h112M494 628h112" stroke="#BDE8FB" stroke-width="3" stroke-dasharray="14 26" fill="none"/>
+        <path d="M484 600h12v44h-12zM604 600h12v44h-12z" fill="url(#pipa)" stroke="#7F929C"/>
+        <path d="M732 562h28v30h-28z" fill="url(#baja)"/>
+        <rect x="690" y="586" width="112" height="72" rx="12" fill="url(#pipa)"/>
+        <path d="M678 578h14v88h-14zM800 578h14v88h-14z" fill="url(#pipa)" stroke="#7F929C"/>
+        <g transform="translate(746 522) scale(.94)"><use href="#rumah" transform="scale(-1 1)"/><text class="tg" y="-17">FT-101</text><text class="nl" id="lcd-f" y="9">31,5</text><text class="st" y="26">m³/h</text></g>
+
+        <!-- Pegangan level -->
+        <g id="pegangan" transform="translate(588 340)"><path d="M-316 0h300" stroke="#fff" stroke-width="1.5" opacity=".7"/><circle r="21" fill="#A8005C" stroke="#fff" stroke-width="3"/><path d="m-6-4 6-7 6 7M-6 4l6 7 6-7" fill="none" stroke="#fff" stroke-width="2.6"/></g>
+      </svg>
+      <input id="level" type="range" min="5" max="95" value="62" aria-label="Geser level tangki" aria-orientation="vertical">
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Pembacaan alat ukur">
+    <ul class="baca">
+      <li id="baca-l"><i>L</i><span>Level</span><b id="nilai-l">62,0 %</b><small id="ma">13,92 mA</small></li>
+      <li><i>P</i><span>Tekanan dasar</span><b id="nilai-p">365 mbar</b><small id="setara">setara level 62%</small></li>
+      <li><i>F</i><span>Flow keluar</span><b id="nilai-f">31,5 m³/h</b><small>ikut akar level</small></li>
+      <li><i>T</i><span>Suhu</span><b>24,6 °C</b><small>stabil</small></li>
+    </ul>
+    <div class="uji">
+      <p id="pesan" aria-live="polite">Geser permukaan cairan, atau buat gangguan dan lihat cara melacaknya.</p>
+      <button class="tombol" id="gangguan" type="button">Buat gangguan</button>
+    </div>
   </section>
 
   <section class="ukur" id="ukur">
@@ -61,56 +128,45 @@
       <h2>Empat besaran yang saya ukur</h2>
       <p>Tiap besaran punya prinsip fisikanya sendiri. Kalau prinsipnya paham, salah baca bisa dilacak, bukan ditebak.</p>
     </div>
-
-    <article>
-      <h3>Level</h3>
-      <svg viewBox="0 0 320 170" role="img" aria-label="Pulsa radar memantul dari permukaan cairan ke sensor">
-        <path class="fill" d="M60 104h200v56H60z"/>
-        <path class="ln" d="M60 24v136h200V24"/>
-        <path class="ln" d="M144 14h32v14h-32zM150 28l-8 16h36l-8-16"/>
-        <path class="hi" d="M152 50v48m-5-7 5 7 5-7M168 98V50m-5 7 5-7 5 7"/>
-        <path class="thin" d="M284 44v60M278 44h12M278 104h12"/><text x="296" y="79">D</text>
-      </svg>
-      <div><p class="rumus">D = c × t ÷ 2</p><p>Radar mengukur waktu tempuh pulsa ke permukaan dan kembali. Busa, pengaduk, dan nosel bisa memantulkan gema palsu, jadi kurva gema wajib dibaca.</p><p class="alat">Keluarga E+H: Micropilot, Levelflex</p></div>
-    </article>
-
-    <article>
-      <h3>Flow</h3>
-      <svg viewBox="0 0 320 170" role="img" aria-label="Cairan mengalir melewati medan magnet di dalam pipa dan menghasilkan tegangan">
-        <path class="fill" d="M20 58h280v54H20z"/>
-        <path class="ln" d="M20 58h280M20 112h280M112 58V34h96v24M112 112v24h96v-24"/>
-        <path class="thin" d="M128 34v24M144 34v24M160 34v24M176 34v24M192 34v24M128 112v24M144 112v24M160 112v24M176 112v24M192 112v24"/>
-        <path class="hi" d="M40 85h50m-8-6 8 6-8 6M230 85h50m-8-6 8 6-8 6"/>
-        <circle class="dot" cx="160" cy="85" r="8"/><text x="216" y="30">B</text><text x="174" y="91">U</text>
-      </svg>
-      <div><p class="rumus">U = B × L × v</p><p>Cairan konduktif yang melewati medan magnet menghasilkan tegangan sebanding kecepatannya. Pipa harus penuh dan pentanahan harus benar.</p><p class="alat">Keluarga E+H: Promag, Promass (Coriolis)</p></div>
-    </article>
-
-    <article>
-      <h3>Tekanan</h3>
-      <svg viewBox="0 0 320 170" role="img" aria-label="Membran melengkung karena tekanan proses">
-        <path class="fill" d="M60 30h96q34 55 0 110H60z"/>
-        <path class="ln" d="M60 30h200v110H60z"/>
-        <path class="thin" stroke-dasharray="5 5" d="M156 30v110"/>
-        <path class="ln" d="M156 30q34 55 0 110"/>
-        <path class="hi" d="M78 60h52m-8-6 8 6-8 6M78 85h66m-8-6 8 6-8 6M78 110h52m-8-6 8 6-8 6"/>
-        <text x="210" y="91">p</text>
-      </svg>
-      <div><p class="rumus">p = F ÷ A</p><p>Tekanan melengkungkan membran, dan lengkungan itu dibaca sebagai sinyal. Posisi pasang menggeser titik nol, jadi zero dicek setelah terpasang.</p><p class="alat">Keluarga E+H: Cerabar, Deltabar</p></div>
-    </article>
-
-    <article>
-      <h3>Suhu</h3>
-      <svg viewBox="0 0 320 170" role="img" aria-label="Grafik hambatan Pt100: 100 ohm pada 0 derajat, 138,5 ohm pada 100 derajat Celsius">
-        <path class="ln" d="M70 16v124h220"/>
-        <path class="hi" d="M70 112 262 44"/>
-        <path class="thin" stroke-dasharray="5 5" d="M70 44h192v96"/>
-        <circle class="dot" cx="70" cy="112" r="7"/><circle class="dot" cx="262" cy="44" r="7"/>
-        <text x="60" y="118" text-anchor="end">100 Ω</text><text x="60" y="50" text-anchor="end">138,5</text>
-        <text x="70" y="162" text-anchor="middle">0 °C</text><text x="262" y="162" text-anchor="middle">100 °C</text>
-      </svg>
-      <div><p class="rumus">Pt100: 100 Ω di 0 °C</p><p>Hambatan platina naik mengikuti suhu. Hambatan kabel ikut terbaca, karena itu sambungan tiga atau empat kawat lebih aman untuk jarak jauh.</p><p class="alat">Keluarga E+H: iTEMP, iTHERM</p></div>
-    </article>
+    <div class="kisi">
+      <article>
+        <svg viewBox="0 0 320 170" role="img" aria-label="Pulsa radar memantul dari permukaan cairan ke sensor">
+          <path class="fill" d="M60 104h200v56H60z"/><path class="ln" d="M60 24v136h200V24"/>
+          <path class="ln" d="M144 14h32v14h-32zM150 28l-8 16h36l-8-16"/>
+          <path class="hi" d="M152 50v48m-5-7 5 7 5-7M168 98V50m-5 7 5-7 5 7"/>
+          <path class="thin" d="M284 44v60M278 44h12M278 104h12"/><text x="296" y="79">D</text>
+        </svg>
+        <div><h3><i>L</i>Level</h3><p class="rumus">D = c × t ÷ 2</p><p>Radar mengukur waktu tempuh pulsa ke permukaan dan kembali. Busa, pengaduk, dan nosel bisa memantulkan gema palsu, jadi kurva gema wajib dibaca.</p><p class="alat">Micropilot, Levelflex</p></div>
+      </article>
+      <article>
+        <svg viewBox="0 0 320 170" role="img" aria-label="Membran melengkung karena tekanan proses">
+          <path class="fill" d="M60 30h96q34 55 0 110H60z"/><path class="ln" d="M60 30h200v110H60z"/>
+          <path class="thin" stroke-dasharray="5 5" d="M156 30v110"/><path class="ln" d="M156 30q34 55 0 110"/>
+          <path class="hi" d="M78 60h52m-8-6 8 6-8 6M78 85h66m-8-6 8 6-8 6M78 110h52m-8-6 8 6-8 6"/><text x="210" y="91">p</text>
+        </svg>
+        <div><h3><i>P</i>Tekanan</h3><p class="rumus">p = F ÷ A</p><p>Tekanan melengkungkan membran, dan lengkungan itu dibaca sebagai sinyal. Posisi pasang menggeser titik nol, jadi zero dicek setelah terpasang.</p><p class="alat">Cerabar, Deltabar</p></div>
+      </article>
+      <article>
+        <svg viewBox="0 0 320 170" role="img" aria-label="Cairan mengalir melewati medan magnet di dalam pipa dan menghasilkan tegangan">
+          <path class="fill" d="M20 58h280v54H20z"/>
+          <path class="ln" d="M20 58h280M20 112h280M112 58V34h96v24M112 112v24h96v-24"/>
+          <path class="thin" d="M128 34v24M144 34v24M160 34v24M176 34v24M192 34v24M128 112v24M144 112v24M160 112v24M176 112v24M192 112v24"/>
+          <path class="hi" d="M40 85h50m-8-6 8 6-8 6M230 85h50m-8-6 8 6-8 6"/>
+          <circle class="dot" cx="160" cy="85" r="8"/><text x="216" y="30">B</text><text x="174" y="91">U</text>
+        </svg>
+        <div><h3><i>F</i>Flow</h3><p class="rumus">U = B × L × v</p><p>Cairan konduktif yang melewati medan magnet menghasilkan tegangan sebanding kecepatannya. Pipa harus penuh dan pentanahan harus benar.</p><p class="alat">Promag, Promass (Coriolis)</p></div>
+      </article>
+      <article>
+        <svg viewBox="0 0 320 170" role="img" aria-label="Grafik hambatan Pt100: 100 ohm pada 0 derajat, 138,5 ohm pada 100 derajat Celsius">
+          <path class="ln" d="M70 16v124h220"/><path class="hi" d="M70 112 262 44"/>
+          <path class="thin" stroke-dasharray="5 5" d="M70 44h192v96"/>
+          <circle class="dot" cx="70" cy="112" r="7"/><circle class="dot" cx="262" cy="44" r="7"/>
+          <text x="60" y="118" text-anchor="end">100 Ω</text><text x="60" y="50" text-anchor="end">138,5</text>
+          <text x="70" y="162" text-anchor="middle">0 °C</text><text x="262" y="162" text-anchor="middle">100 °C</text>
+        </svg>
+        <div><h3><i>T</i>Suhu</h3><p class="rumus">Pt100: 100 Ω di 0 °C</p><p>Hambatan platina naik mengikuti suhu. Hambatan kabel ikut terbaca, karena itu sambungan tiga atau empat kawat lebih aman untuk jarak jauh.</p><p class="alat">iTEMP, iTHERM</p></div>
+      </article>
+    </div>
   </section>
 
   <section class="loop" id="loop">
@@ -150,11 +206,11 @@
   </section>
 
   <section class="kontak" id="kontak">
-    <div class="plat">
+    <div>
       <h2>Ada pembacaan yang tidak masuk akal?</h2>
       <p>Kirim nomor tag, tipe alat, dan gejalanya. Itu cukup untuk mulai melacak.</p>
-      <ul id="saluran"></ul>
     </div>
+    <ul id="saluran"></ul>
   </section>
 </main>
 

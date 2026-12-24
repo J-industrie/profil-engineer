@@ -12,8 +12,9 @@ Settings > Pages > Deploy from a branch > `main` / `(root)`.
 
 ## Keputusan desain
 
-- **Konsep:** halaman pembuka adalah tangki. Level bisa digeser dan sinyal 4–20 mA ikut berubah.
-- **Warna 60/30/10:** baja pucat `#E3EAE7`, petrol `#0F3D45`, kuning plat tag `#F5B700`.
-- **Huruf:** Barlow Condensed untuk judul, Barlow untuk isi.
+- **Konsep:** satu tangki dengan empat alat ukur yang saling terkait. Tekanan dasar mengikuti p = ρgh, flow keluar mengikuti akar level. Tombol gangguan menunjukkan cara melacak pembacaan yang salah.
+- **Warna:** cyan `#009FE3` untuk cairan dan identitas, magenta `#A8005C` hanya untuk aksi dan sinyal, sisanya netral kebiruan.
+- **Huruf:** Aleo untuk judul, Fira Sans untuk isi.
+- Semua ilustrasi digambar sendiri dalam SVG. Tidak memakai logo, font, atau foto Endress+Hauser.
 
 Profil pribadi, bukan situs resmi Endress+Hauser.

@@ -4,107 +4,162 @@ const angka = (n, min = 0, max = 3) =>
 
 function buat(tag, teks, kelas) {
   const el = document.createElement(tag);
-  if (teks) {
-    el.textContent = teks;
-    if (teks.startsWith("[")) el.classList.add("kosong");
-  }
+  if (teks) el.textContent = teks;
   if (kelas) el.classList.add(kelas);
   return el;
 }
 
-// Isi profil
+/* ---------- Isi profil ---------- */
 document.querySelectorAll("[data-isi]").forEach((el) => {
   el.textContent = PROFIL[el.dataset.isi];
 });
+
 PROFIL.riwayat.forEach((r) => {
   const li = buat("li");
   li.append(buat("h3", r.judul), buat("p", r.tempat), buat("p", r.ket, "tempat"));
   $("#jejak").append(li);
 });
 
-if (PROFIL.proyek.length) {
-  PROFIL.proyek.forEach((p) => {
-    const item = buat("article", "", "item");
-    const kiri = buat("div");
-    kiri.append(buat("h3", p.judul), buat("p", p.tempat, "tempat"));
-    const dl = buat("dl");
-    [["Masalah", p.masalah], ["Tindakan", p.tindakan], ["Hasil", p.hasil]].forEach(([k, v]) => {
-      const d = buat("div");
-      d.append(buat("dt", k), buat("dd", v));
-      dl.append(d);
-    });
-    if (p.tautan) {
-      const a = buat("a", p.sumber);
-      a.href = p.tautan;
-      const dd = buat("dd");
-      dd.append(a);
-      dl.lastElementChild.append(dd);
-    }
-    item.append(kiri, dl);
-    $("#daftar").append(item);
+PROFIL.proyek.forEach((p) => {
+  const item = buat("article", "", "item");
+  const kiri = buat("div");
+  kiri.append(buat("h3", p.judul), buat("p", p.tempat, "tempat"));
+  const dl = buat("dl");
+  [["Masalah", p.masalah], ["Tindakan", p.tindakan], ["Hasil", p.hasil]].forEach(([k, v]) => {
+    const d = buat("div");
+    d.append(buat("dt", k), buat("dd", v));
+    dl.append(d);
   });
-} else {
-  document.querySelectorAll("#proyek, #nav-proyek, .ke-proyek").forEach((el) => el.remove());
-}
+  if (p.tautan) {
+    const a = buat("a", p.sumber);
+    a.href = p.tautan;
+    const dd = buat("dd");
+    dd.append(a);
+    dl.lastElementChild.append(dd);
+  }
+  item.append(kiri, dl);
+  $("#daftar").append(item);
+});
+if (!PROFIL.proyek.length) document.querySelectorAll("#proyek, .ke-proyek").forEach((el) => el.remove());
 
 PROFIL.kontak.filter((k) => k.tautan).forEach((k) => {
   const li = buat("li");
-  const isi = buat("a", k.teks);
-  isi.href = k.tautan;
-  li.append(buat("span", k.jenis), isi);
+  const a = buat("a", k.teks);
+  a.href = k.tautan;
+  li.append(buat("span", k.jenis), a);
   $("#saluran").append(li);
 });
 
-// Tangki: salinan lapis hero berwarna terbalik, dipotong setinggi cairan
-const hero = $(".hero");
+/* ---------- Instalasi hidup ----------
+   Tangki air setinggi 6 m. Tekanan dasar p = rho g h, flow keluar
+   sebanding akar tinggi (Torricelli). Gema palsu hanya merusak radar. */
+const TINGGI = 6;
+const GEMA_PALSU = 97;
 const slide = $("#level");
-const cairan = $("#lapis").cloneNode(true);
-cairan.removeAttribute("id");
-cairan.classList.add("cairan");
-cairan.setAttribute("aria-hidden", "true");
-cairan.inert = true;
-cairan.querySelectorAll("h1").forEach((h) => h.setAttribute("role", "presentation"));
-$("#lapis").after(cairan);
+const diam = matchMedia("(prefers-reduced-motion: reduce)");
+let nilai = +slide.value;
+let laju = 0;
+let gangguan = false;
+let fase = 0;
+let arus = 0;
 
-function level(v) {
-  const ma = angka(4 + 0.16 * v, 2, 2);
-  hero.style.setProperty("--lv", v);
-  $("#ma").textContent = `${ma} mA`;
-  $("#persen").textContent = `Level ${Math.round(v)}%`;
-  slide.setAttribute("aria-valuetext", `Level ${Math.round(v)} persen, ${ma} miliampere`);
+const yDari = (v) => 545 - 3.3 * v;
+
+function permukaan(y, tinggi, geser) {
+  let d = `M260 570V${y}`;
+  for (let x = 260; x <= 600; x += 10) {
+    d += `L${x} ${(y + Math.sin(x / 38 + geser) * tinggi + Math.sin(x / 17 - geser * 1.3) * tinggi * 0.35).toFixed(1)}`;
+  }
+  return `${d}V570Z`;
 }
 
-let disentuh = false;
+function gambar() {
+  const y = yDari(nilai);
+  const tinggi = diam.matches ? 0 : 2.2 + Math.min(Math.abs(laju) * 9, 9);
+  $("#ombak").setAttribute("d", permukaan(y, tinggi, fase));
+  $("#ombak-belakang").setAttribute("d", permukaan(y - 4, tinggi * 1.2, -fase * 0.8 + 2));
+  $("#pegangan").setAttribute("transform", `translate(588 ${y.toFixed(1)})`);
+
+  const yGema = gangguan ? yDari(GEMA_PALSU) + 6 : y;
+  const lebar = (yGema - 204) * 0.5;
+  $("#sinyal").setAttribute("d", `M412 204h36L${448 + lebar} ${yGema}H${412 - lebar}Z`);
+  $("#arus").setAttribute("stroke-dashoffset", (-arus).toFixed(1));
+}
+
+function tulis() {
+  const terbaca = gangguan ? GEMA_PALSU : nilai;
+  const flow = 40 * Math.sqrt(nilai / 100);
+  const mbar = 98.1 * TINGGI * (nilai / 100);
+  $("#lcd-l").textContent = angka(terbaca, 1, 1);
+  $("#lcd-p").textContent = angka(mbar, 0, 0);
+  $("#lcd-f").textContent = angka(flow, 1, 1);
+  $("#nilai-l").textContent = `${angka(terbaca, 1, 1)} %`;
+  $("#nilai-p").textContent = `${angka(mbar, 0, 0)} mbar`;
+  $("#nilai-f").textContent = `${angka(flow, 1, 1)} m³/h`;
+  $("#ma").textContent = `${angka(4 + 0.16 * terbaca, 2, 2)} mA`;
+  $("#setara").textContent = `setara level ${Math.round(nilai)}%`;
+  slide.setAttribute("aria-valuetext", `Level ${Math.round(nilai)} persen`);
+}
+
+let berjalan = false;
+let terlihat = true;
+let lalu = 0;
+function detak(t) {
+  if (!terlihat || diam.matches) { berjalan = false; return; }
+  const dt = Math.min((t - lalu) / 16.7, 3);
+  lalu = t;
+  laju += ((+slide.value - nilai) * 0.03 - laju * 0.2) * dt;
+  const maju = laju * dt;
+  nilai = Math.min(96, Math.max(0, nilai + maju));
+  fase += 0.035 * dt;
+  arus += Math.sqrt(nilai / 100) * 2.6 * dt;
+  gambar();
+  if (Math.abs(maju) > 0.002) tulis();
+  requestAnimationFrame(detak);
+}
+function mulai() {
+  if (berjalan || diam.matches) return;
+  berjalan = true;
+  lalu = performance.now();
+  requestAnimationFrame(detak);
+}
+
 slide.addEventListener("input", () => {
-  disentuh = true;
-  hero.classList.add("digeser");
-  level(+slide.value);
+  if (diam.matches) { nilai = +slide.value; gambar(); tulis(); }
+  if (gangguan) jelaskan();
 });
 
-const target = +slide.value;
-if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.hidden) {
-  level(target);
-} else {
-  let mulai;
-  const isiTangki = (t) => {
-    if (disentuh) return;
-    mulai ??= t;
-    const x = Math.min((t - mulai) / 1500, 1);
-    level(target * (1 - (1 - x) ** 3));
-    if (x < 1) requestAnimationFrame(isiTangki);
-  };
-  requestAnimationFrame(isiTangki);
+function jelaskan() {
+  $("#pesan").textContent = `LT-101 membaca ${GEMA_PALSU}%, padahal tekanan dasar setara ${slide.value}% dan flow tidak ikut naik. Dua alat sepakat, satu tidak. Kemungkinan ada penumpukan di antena radar yang memantulkan gema palsu.`;
 }
 
-// Titik loop check
+$("#gangguan").addEventListener("click", () => {
+  gangguan = !gangguan;
+  $("#kerak").setAttribute("opacity", gangguan ? 1 : 0);
+  $("#baca-l").classList.toggle("salah", gangguan);
+  $("#gangguan").textContent = gangguan ? "Bersihkan antena" : "Buat gangguan";
+  if (gangguan) jelaskan();
+  else $("#pesan").textContent = "Antena bersih. Level dari radar dan tekanan dasar kembali cocok.";
+  gambar();
+  tulis();
+});
+
+gambar();
+tulis();
+new IntersectionObserver(([e]) => {
+  terlihat = e.isIntersecting;
+  if (terlihat) mulai();
+}).observe($("#panggung"));
+
+/* ---------- Titik loop check ---------- */
 function hitung() {
   const a = $("#bawah").valueAsNumber;
   const b = $("#atas").valueAsNumber;
   const sah = Number.isFinite(a) && Number.isFinite(b) && a !== b;
   $("#titik").replaceChildren(...[0, 25, 50, 75, 100].map((p) => {
     const tr = buat("tr");
-    const nilai = sah ? `${angka(a + ((b - a) * p) / 100)} ${$("#satuan").value}` : "–";
-    tr.append(buat("td", `${p}%`), buat("td", `${4 + 0.16 * p} mA`), buat("td", nilai));
+    const hasil = sah ? `${angka(a + ((b - a) * p) / 100)} ${$("#satuan").value}` : "–";
+    tr.append(buat("td", `${p}%`), buat("td", `${4 + 0.16 * p} mA`), buat("td", hasil));
     return tr;
   }));
 }
