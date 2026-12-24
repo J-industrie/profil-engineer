@@ -38,7 +38,7 @@ nav { display: flex; gap: clamp(16px, 2.4vw, 34px); margin-left: auto; }
 .bahasa { display: flex; flex: none; border: 1px solid #667983; border-radius: 2px; }
 .bahasa button { min-width: 44px; padding: 9px 10px; border: 0; background: #fff; color: var(--tinta); font: 500 .9375rem/1.2 var(--isi); cursor: pointer; }
 .bahasa button:hover { background: var(--kabut); }
-.bahasa [aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.bahasa button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
 nav a { padding: 10px 0; text-decoration: none; box-shadow: inset 0 0 0 var(--cyan); transition: box-shadow .15s; }
 nav a:hover { box-shadow: inset 0 -3px 0 var(--cyan); }
 
