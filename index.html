@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil Engineer Instrumentasi</title>
+<meta name="description" content="Profil engineer instrumentasi dan elektrikal: level, flow, tekanan, dan suhu, dari lapangan sampai ruang kontrol.">
+<meta name="theme-color" content="#0F3D45">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E3EAE7'/%3E%3Crect y='13' width='32' height='19' fill='%230F3D45'/%3E%3Crect x='18' y='9' width='14' height='8' fill='%23F5B700'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#ukur">Lewati ke isi</a>
+
+<header class="top">
+  <a class="brand" href="#awal" data-isi="nama">[Nama Engineer]</a>
+  <nav aria-label="Navigasi utama">
+    <a href="#ukur">Keahlian</a>
+    <a href="#loop">Cara kerja</a>
+    <a href="#proyek" id="nav-proyek">Proyek</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="awal" aria-label="Perkenalan">
+    <div class="layer" id="lapis">
+      <div class="intro">
+        <p class="role" data-isi="peran">Engineer instrumentasi &amp; elektrikal</p>
+        <h1>Angka di ruang kontrol harus sama dengan isi tangkinya.</h1>
+        <p class="lead" data-isi="ringkas"></p>
+        <p class="cta"><a href="#kontak">Hubungi saya</a><a href="#proyek" class="ke-proyek">Lihat proyek</a></p>
+      </div>
+      <svg class="radar" viewBox="0 0 120 150" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+        <path d="M8 1.5h104"/>
+        <path d="M34 1.5v10h52v-10M48 11.5v14h24v-14"/>
+        <rect x="26" y="25.5" width="68" height="46" rx="8"/>
+        <rect x="38" y="35" width="44" height="26" rx="2"/>
+        <path d="M94 42h16v12H94"/>
+        <path d="M52 71.5v12h16v-12M52 83.5 38 112h44L68 83.5"/>
+      </svg>
+      <ol class="scale" aria-hidden="true">
+        <li style="--p:100"><b>20</b></li>
+        <li style="--p:75"><b>16</b></li>
+        <li style="--p:50"><b>12</b></li>
+        <li style="--p:25"><b>8</b></li>
+        <li style="--p:0"><b>4</b></li>
+      </ol>
+    </div>
+    <div class="beam" aria-hidden="true"></div>
+    <div class="tag" aria-hidden="true"><b id="ma">13,92 mA</b><span id="persen">Level 62%</span></div>
+    <input class="slide" id="level" type="range" min="0" max="100" value="62" aria-label="Geser level tangki" aria-orientation="vertical">
+    <p class="hint" aria-hidden="true">Geser level</p>
+  </section>
+
+  <section class="ukur" id="ukur">
+    <div class="head">
+      <h2>Empat besaran yang saya ukur</h2>
+      <p>Tiap besaran punya prinsip fisikanya sendiri. Kalau prinsipnya paham, salah baca bisa dilacak, bukan ditebak.</p>
+    </div>
+
+    <article>
+      <h3>Level</h3>
+      <svg viewBox="0 0 320 170" role="img" aria-label="Pulsa radar memantul dari permukaan cairan ke sensor">
+        <path class="fill" d="M60 104h200v56H60z"/>
+        <path class="ln" d="M60 24v136h200V24"/>
+        <path class="ln" d="M144 14h32v14h-32zM150 28l-8 16h36l-8-16"/>
+        <path class="hi" d="M152 50v48m-5-7 5 7 5-7M168 98V50m-5 7 5-7 5 7"/>
+        <path class="thin" d="M284 44v60M278 44h12M278 104h12"/><text x="296" y="79">D</text>
+      </svg>
+      <div><p class="rumus">D = c × t ÷ 2</p><p>Radar mengukur waktu tempuh pulsa ke permukaan dan kembali. Busa, pengaduk, dan nosel bisa memantulkan gema palsu, jadi kurva gema wajib dibaca.</p><p class="alat">Keluarga E+H: Micropilot, Levelflex</p></div>
+    </article>
+
+    <article>
+      <h3>Flow</h3>
+      <svg viewBox="0 0 320 170" role="img" aria-label="Cairan mengalir melewati medan magnet di dalam pipa dan menghasilkan tegangan">
+        <path class="fill" d="M20 58h280v54H20z"/>
+        <path class="ln" d="M20 58h280M20 112h280M112 58V34h96v24M112 112v24h96v-24"/>
+        <path class="thin" d="M128 34v24M144 34v24M160 34v24M176 34v24M192 34v24M128 112v24M144 112v24M160 112v24M176 112v24M192 112v24"/>
+        <path class="hi" d="M40 85h50m-8-6 8 6-8 6M230 85h50m-8-6 8 6-8 6"/>
+        <circle class="dot" cx="160" cy="85" r="8"/><text x="216" y="30">B</text><text x="174" y="91">U</text>
+      </svg>
+      <div><p class="rumus">U = B × L × v</p><p>Cairan konduktif yang melewati medan magnet menghasilkan tegangan sebanding kecepatannya. Pipa harus penuh dan pentanahan harus benar.</p><p class="alat">Keluarga E+H: Promag, Promass (Coriolis)</p></div>
+    </article>
+
+    <article>
+      <h3>Tekanan</h3>
+      <svg viewBox="0 0 320 170" role="img" aria-label="Membran melengkung karena tekanan proses">
+        <path class="fill" d="M60 30h96q34 55 0 110H60z"/>
+        <path class="ln" d="M60 30h200v110H60z"/>
+        <path class="thin" stroke-dasharray="5 5" d="M156 30v110"/>
+        <path class="ln" d="M156 30q34 55 0 110"/>
+        <path class="hi" d="M78 60h52m-8-6 8 6-8 6M78 85h66m-8-6 8 6-8 6M78 110h52m-8-6 8 6-8 6"/>
+        <text x="210" y="91">p</text>
+      </svg>
+      <div><p class="rumus">p = F ÷ A</p><p>Tekanan melengkungkan membran, dan lengkungan itu dibaca sebagai sinyal. Posisi pasang menggeser titik nol, jadi zero dicek setelah terpasang.</p><p class="alat">Keluarga E+H: Cerabar, Deltabar</p></div>
+    </article>
+
+    <article>
+      <h3>Suhu</h3>
+      <svg viewBox="0 0 320 170" role="img" aria-label="Grafik hambatan Pt100: 100 ohm pada 0 derajat, 138,5 ohm pada 100 derajat Celsius">
+        <path class="ln" d="M70 16v124h220"/>
+        <path class="hi" d="M70 112 262 44"/>
+        <path class="thin" stroke-dasharray="5 5" d="M70 44h192v96"/>
+        <circle class="dot" cx="70" cy="112" r="7"/><circle class="dot" cx="262" cy="44" r="7"/>
+        <text x="60" y="118" text-anchor="end">100 Ω</text><text x="60" y="50" text-anchor="end">138,5</text>
+        <text x="70" y="162" text-anchor="middle">0 °C</text><text x="262" y="162" text-anchor="middle">100 °C</text>
+      </svg>
+      <div><p class="rumus">Pt100: 100 Ω di 0 °C</p><p>Hambatan platina naik mengikuti suhu. Hambatan kabel ikut terbaca, karena itu sambungan tiga atau empat kawat lebih aman untuk jarak jauh.</p><p class="alat">Keluarga E+H: iTEMP, iTHERM</p></div>
+    </article>
+  </section>
+
+  <section class="loop" id="loop">
+    <div class="langkah">
+      <h2>Dari gambar sampai serah terima</h2>
+      <ol>
+        <li><b>Baca dokumen</b><span>P&amp;ID, datasheet, dan loop diagram dicocokkan sebelum ke lapangan.</span></li>
+        <li><b>Periksa pemasangan</b><span>Posisi, arah aliran, kabel, dan pentanahan.</span></li>
+        <li><b>Atur parameter</b><span>Rentang ukur, satuan, damping, dan arah gagal aman.</span></li>
+        <li><b>Loop check</b><span>Sinyal diuji di lima titik, dari transmitter sampai layar operator.</span></li>
+        <li><b>Serah terima</b><span>Hasil uji dan setelan akhir dicatat supaya bisa ditelusuri.</span></li>
+      </ol>
+    </div>
+    <form class="cek" id="cek">
+      <h3>Hitung titik loop check</h3>
+      <p>Isi rentang ukur, nilai yang harus muncul di layar langsung keluar.</p>
+      <div class="isian">
+        <label>Nilai 4 mA<input id="bawah" type="number" step="any" value="0"></label>
+        <label>Nilai 20 mA<input id="atas" type="number" step="any" value="6"></label>
+        <label>Satuan<input id="satuan" type="text" value="m" maxlength="8"></label>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Rentang</th><th scope="col">Sinyal</th><th scope="col">Nilai di layar</th></tr></thead>
+        <tbody id="titik" aria-live="polite"></tbody>
+      </table>
+    </form>
+  </section>
+
+  <section class="proyek" id="proyek">
+    <div class="head"><h2>Proyek</h2><p>Masalahnya apa, saya melakukan apa, dan hasilnya bagaimana.</p></div>
+    <div id="daftar"></div>
+  </section>
+
+  <section class="kontak" id="kontak">
+    <div class="plat">
+      <h2>Ada pembacaan yang tidak masuk akal?</h2>
+      <p>Kirim nomor tag, tipe alat, dan gejalanya. Itu cukup untuk mulai melacak.</p>
+      <ul id="saluran"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Profil pribadi, bukan situs resmi Endress+Hauser. Micropilot, Levelflex, Promag, Promass, Cerabar, Deltabar, iTEMP, dan iTHERM adalah nama produk Endress+Hauser.</p>
+</footer>
+<script src="profil.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
